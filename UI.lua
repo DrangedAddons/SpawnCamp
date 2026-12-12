@@ -2892,15 +2892,23 @@ local function RefreshPopups()
     SetEditText(ui.reward, (I.reward or 0) > 0 and tostring(I.reward) or "")
 end
 
+-- The window is closed or collapsed: its click covers (over the names and portraits) go too.
+-- They are secure buttons, so in a fight they stay until it ends, and go then.
+local function HideCoversSoon()
+    if InCombatLockdown() then
+        SC.AfterCombat(SC.Refresh)
+        return
+    end
+    for _, b in pairs(nameSecure) do b:Hide() end
+    for _, b in pairs(portSecure) do b:Hide() end
+end
+
 function SC.RefreshWindow()
     if not SC.char then return end
     if not SC.char.shown then
         if F then F:Hide(); HideSidePanels() end
         if MINI then MINI:Hide() end
-        if not InCombatLockdown() then
-            for _, b in pairs(nameSecure) do b:Hide() end
-            for _, b in pairs(portSecure) do b:Hide() end
-        end
+        HideCoversSoon()
         return
     end
     if not F then Build() end
@@ -2914,10 +2922,7 @@ function SC.RefreshWindow()
             F:Hide()
         end
         HideSidePanels()
-        if not InCombatLockdown() then
-            for _, b in pairs(nameSecure) do b:Hide() end
-            for _, b in pairs(portSecure) do b:Hide() end
-        end
+        HideCoversSoon()
         return
     end
     if detached then

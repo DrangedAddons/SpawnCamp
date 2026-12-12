@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.61.1
+
+- Closing or collapsing the window in combat no longer leaves its invisible click areas behind once the fight is over. The areas over the target names and portraits are secure buttons the game won't hide during a fight; they now go as soon as it ends, instead of at the next update.
+
 ## 0.61.0
 
 - **Quiet while you camp a vendor** (Talk options: "Mute vendor sounds while I spam the key", on by default). Once an item you want is out of stock and your key starts reopening the vendor, the game's Sound Effects and Dialog sounds are switched off: no "What can I do for you?" on every press, no window open and close sounds.
